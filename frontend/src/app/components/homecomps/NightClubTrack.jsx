@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import TrackProgress from "./TrackProgress";
 import AudioControls from "./AudioControls";
 import TracksGallery from "./TracksGallery";
 
@@ -10,8 +11,6 @@ import TracksGallery from "./TracksGallery";
 // Lav markup til desktop
 // Lav karussel til galleri (slideshow fra 2. semester)
 // Få progress-barer til at virke
-// Få knapper til at virke/lav funktioner (onClick)
-// Lav map() (eller?) til at skifte mellem sange/vise rigtig information
 
 // array til sange
 const tracks = [
@@ -44,10 +43,25 @@ const tracks = [
 const NightClubTrack = () => {
   const [trackIndex, setTrackIndex] = useState(0);
   const [trackProgress, setTrackProgress] = useState(0);
+  const [trackDuration, setTrackDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
   const audioRef = useRef(null);
+
+  const updateProgressBar = () => {
+    setTrackProgress(audioRef.current.currentTime);
+  };
+
+  const updateDuration = () => {
+    setTrackDuration(audioRef.current.duration);
+  };
+
+  // funktion til at kunne spole/flytte markøren på progress baren (kaldes 'seek' eller 'scrub')
+  const seekTrack = (newTime) => {
+    audioRef.current.currentTime = newTime;
+    setTrackProgress(newTime);
+  };
 
   // if: hvis index er lig med 0 (den første sang), skal der skiftes til det sidste index i array'et.
   // else: hvis index er større end 0, skal der trækkes 1 fra (skiftes til forrige sang).
@@ -103,21 +117,17 @@ const NightClubTrack = () => {
         <Image src="/assets/bottom_line2.png" alt="Pink bottom line" width={100} height={100} className="w-80" />
       </header>
 
-      <article className="flex flex-col justify-center items-center">
-        <h3 className="uppercase text-[20px] font-medium tracking-[2%] mt-10">{tracks[trackIndex].title}</h3>
+      <figure className="flex flex-col justify-center items-center">
+        <TrackProgress title={tracks[trackIndex].title} trackProgress={trackProgress} trackDuration={trackDuration} onSeek={seekTrack} />
 
-        {/* track progress */}
-        <figure className="relative w-full mt-10">
-          <div className=" bg-[#FF2A70] h-1"></div>
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 bg-white w-6 h-6 rounded-full"></div>
-        </figure>
-
-        <div className="flex flex-col justify-center items-center">
-          {/* track time current/full */}
-          <p className="mt-10">Current time / Duration</p>
-        </div>
-
-        <audio src={tracks[trackIndex].audio} ref={audioRef}></audio>
+        <audio
+          src={tracks[trackIndex].audio}
+          ref={audioRef}
+          muted={isMuted}
+          onTimeUpdate={updateProgressBar}
+          onLoadedMetadata={updateDuration}
+          preload="none"
+        ></audio>
 
         <AudioControls
           isPlaying={isPlaying}
@@ -131,7 +141,7 @@ const NightClubTrack = () => {
         />
 
         <TracksGallery />
-      </article>
+      </figure>
     </section>
   );
 };
@@ -142,4 +152,3 @@ export default NightClubTrack;
 // content-img: track_thumb.jpg, track1.jpg, track2.jpg, track4.jpg, track5.jpg
 // icon: music_loader.gif (noget suspense/fallback når der skiftes mellem sange?), Play_btn.svg, Play.svg
 // loader: madbars.gif
-// media: black-box-funky.mp3, euphoria.mp3, fashion-red-tape.mp3
