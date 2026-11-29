@@ -1,19 +1,12 @@
-import { Suspense } from "react";
-
-export default function Eventlistingdetail({ searchParams }) {
+const Detaljeprodukt = ({ detailevent }) => {
   return (
-    <section>
-      <Suspense fallback={<p className="text-white">Loading...</p>}>
-        <FetchDetailData />
-      </Suspense>
-    </section>
+    <div>
+      <div>
+        <h2>{detailevent.title}</h2>
+        <p>{detailevent.description}</p>
+      </div>
+    </div>
   );
-}
+};
 
-async function FetchDetailData({ searchParams }) {
-  const { id } = await searchParams;
-
-  const detaljeprodukt = await getProduct(id);
-
-  return <Detaljeprodukt detaljeprodukt={detaljeprodukt} />;
-}
+export default Detaljeprodukt;
