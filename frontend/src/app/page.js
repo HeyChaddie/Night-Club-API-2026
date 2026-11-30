@@ -1,5 +1,4 @@
 import FeaturedEvents from "./components/homecomps/FeaturedEvents";
-import Test from "./components/test";
 import Maingallery from "./components/homecomps/Maingallery";
 import LatestVideo from "./components/homecomps/Latestvideo";
 import Ejere from "./components/homecomps/Ejere";
@@ -14,7 +13,6 @@ export default function Home() {
     <>
       <Topheader />
       <Header />
-      <Test />
       <Sectionone />
       <FeaturedEvents />
       <Maingallery />
