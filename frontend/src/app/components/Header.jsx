@@ -8,13 +8,21 @@ export function Header() {
 
   return (
     <>
-      <header id="home" className="flex items-center justify-between bg-black p-4 text-white">
+      <header id="home" className="flex items-center justify-between bg-black p-4 text-white border-3 border-pink-700">
         <img src="/assets/logo.png" href="/" alt="Logo" className="h-12 w-auto" />
         <nav aria-label="Hovedmenu" className="hidden items-center gap-8 md:flex pr-10">
-          <a href="/">HOME</a>
-          <a href="/eventspage">EVENTS</a>
-          <a href="/bookingpage">BOOK TABLE</a>
-          <a href="/contactpage">CONTACT US</a>
+          <a className="no-underline hover:underline decoration-pink-700 hover:text-pink-700" href="/">
+            HOME
+          </a>
+          <a className="no-underline hover:underline decoration-pink-700 hover:text-pink-700" href="/eventspage">
+            EVENTS
+          </a>
+          <a className="no-underline hover:underline decoration-pink-700 hover:text-pink-700" href="/bookingpage">
+            BOOK TABLE
+          </a>
+          <a className="no-underline hover:underline decoration-pink-700 hover:text-pink-700" href="/contactpage">
+            CONTACT US
+          </a>
         </nav>
         <button
           type="button"
