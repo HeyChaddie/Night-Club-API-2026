@@ -26,7 +26,7 @@ const Sectionone = () => {
                 <h3 className="text-xl opacity-0 font-medium text-white transition duration-400 group-hover:opacity-100">
                   NIGHT CLUB
                 </h3>
-                <p className="text-center font-medium text-white opacity-0 transition duration-400 group-hover:opacity-100">
+                <p className="text-center font-medium text-white translate-x-100 opacity-0 transition duration-400 group-hover:opacity-100 group-hover:translate-x-0 ">
                   Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellendus blanditiis sint voluptatibus
                   sed, aperiam fugit non sit debitis.
                 </p>
@@ -42,7 +42,7 @@ const Sectionone = () => {
                 <h3 className="text-xl opacity-0 font-medium text-white transition duration-400 group-hover:opacity-100">
                   RESTURANT
                 </h3>
-                <p className="text-center font-medium text-white opacity-0 transition duration-400 group-hover:opacity-100">
+                <p className="text-center font-medium text-white translate-x-100 opacity-0 transition duration-400 group-hover:opacity-100 group-hover:translate-x-0 ">
                   Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellendus blanditiis sint voluptatibus
                   sed, aperiam fugit non sit debitis.
                 </p>
@@ -58,7 +58,7 @@ const Sectionone = () => {
                 <h3 className="text-xl opacity-0 font-medium text-white transition duration-400 group-hover:opacity-100">
                   BAR
                 </h3>
-                <p className="text-center font-medium text-white opacity-0 transition duration-400 group-hover:opacity-100">
+                <p className="text-center font-medium text-white translate-x-100 opacity-0 transition duration-400 group-hover:opacity-100 group-hover:translate-x-0 ">
                   Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellendus blanditiis sint voluptatibus
                   sed, aperiam fugit non sit debitis.
                 </p>
