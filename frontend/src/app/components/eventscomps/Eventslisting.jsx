@@ -4,14 +4,12 @@ import { Suspense } from "react";
 const Eventslisting = () => {
   return (
     <>
-      <section className="bg-black pt-20 pb-20">
+      <section className="bg-black pt-20 pb-20 flex justify-center">
         <div className="flex flex-col lg:*:even:flex-row-reverse">
           <Suspense fallback={<p className="text-white">Loading...</p>}>
             <Eventlistingdata />
           </Suspense>
         </div>
-        <button>tilbage</button>
-        <button>næste</button>
       </section>
     </>
   );
@@ -26,8 +24,8 @@ const Eventlistingdata = async () => {
 
   console.log("API RESPONSE:", data);
 
-  return data.slice(0, 3).map((eventlist) => (
-    <div key={eventlist.id} className="flex flex-col pb-30 lg:pb-0 lg:flex-row">
+  return data.map((eventlist) => (
+    <div key={eventlist.id} className="flex flex-col pb-30 lg:pb-0 lg:flex-row max-w-[1400]">
       <div
         className="w-full lg:w-1/2 aspect-video bg-cover bg-center bg-no-repeat"
         style={{
