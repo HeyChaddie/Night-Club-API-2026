@@ -1,6 +1,7 @@
 import Link from "next/link";
+import Eventscomments from "./Eventscomments";
 
-const Detaljeprodukt = ({ detailevent }) => {
+const Eventlistingdetail = ({ detailevent }) => {
   return (
     <section className="bg-black flex flex-col justify-center items-center">
       <div className="max-w-[1400]">
@@ -78,8 +79,9 @@ const Detaljeprodukt = ({ detailevent }) => {
           </h3>
         </Link>
       </div>
+      <Eventscomments />
     </section>
   );
 };
 
-export default Detaljeprodukt;
+export default Eventlistingdetail;
