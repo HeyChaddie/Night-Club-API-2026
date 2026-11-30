@@ -6,11 +6,6 @@ import TrackProgress from "./TrackProgress";
 import AudioControls from "./AudioControls";
 import TracksGallery from "./TracksGallery";
 
-// To Do:
-// Lav markup til mobil
-// Lav markup til desktop
-// Få progress-barer til at virke
-
 // array til sange
 const tracks = [
   {
@@ -57,6 +52,7 @@ const NightClubTrack = () => {
   const [trackDuration, setTrackDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(1);
   const [isShuffled, setIsShuffled] = useState(false);
   const audioRef = useRef(null);
 
@@ -121,6 +117,19 @@ const NightClubTrack = () => {
     }
   };
 
+  // Progress-baren virkede ikke før man afspillede en sang. Denne useEffect med readyState kan løse det problem.
+  // readyState er en indbygget audio-property, der fortæller, hvor meget browseren har indlæst.
+  useEffect(() => {
+    if (audioRef.current.readyState >= 1) {
+      updateDuration();
+    }
+  }, []);
+
+  const changeVolume = (newVolume) => {
+    audioRef.current.volume = newVolume;
+    setVolume(newVolume);
+  };
+
   return (
     <section className="flex flex-col justify-center items-center bg-black text-white py-10">
       <header className="flex flex-col justify-center items-center">
@@ -146,8 +155,10 @@ const NightClubTrack = () => {
             muted={isMuted}
             onTimeUpdate={updateProgressBar}
             onLoadedMetadata={updateDuration}
-            preload="none"
-          ></audio>
+            preload="metadata"
+          >
+            <p>Oh no! Your browser does not support the audio element.</p>
+          </audio>
 
           <AudioControls
             isPlaying={isPlaying}
@@ -160,6 +171,8 @@ const NightClubTrack = () => {
             onMuteClick={setIsMuted}
             trackProgress={trackProgress}
             trackDuration={trackDuration}
+            volume={volume}
+            onVolumeChange={changeVolume}
           />
         </div>
 
@@ -171,7 +184,5 @@ const NightClubTrack = () => {
 
 export default NightClubTrack;
 
-// Assets jeg skal bruge:
-// content-img: track_thumb.jpg, track1.jpg, track2.jpg, track4.jpg, track5.jpg
 // icon: music_loader.gif (noget suspense/fallback når der skiftes mellem sange?), Play_btn.svg, Play.svg
 // loader: madbars.gif

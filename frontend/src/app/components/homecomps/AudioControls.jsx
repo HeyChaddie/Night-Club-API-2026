@@ -17,6 +17,8 @@ const AudioControls = ({
   onMuteClick,
   trackProgress,
   trackDuration,
+  volume,
+  onVolumeChange,
 }) => {
   const formatTime = (time) => {
     const minutes = Math.floor(time / 60);
@@ -59,7 +61,7 @@ const AudioControls = ({
       </figure>
 
       <figure className="flex justify-center items-center w-full md:justify-end gap-4 mt-5 md:mt-0">
-        {isMuted ? (
+        {isMuted || volume === 0 ? (
           <button type="button" aria-label="Unmute" onClick={() => onMuteClick(false)}>
             <FaVolumeMute className="text-4xl md:text-3xl" />
           </button>
@@ -69,10 +71,15 @@ const AudioControls = ({
           </button>
         )}
 
-        <div className="relative w-[40%]">
-          <div className=" bg-[#FF2A70] h-1 "></div>
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 bg-white w-4.5 h-4.5 rounded-full"></div>
-        </div>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          value={isMuted ? 0 : volume}
+          step={0.01}
+          onChange={(event) => onVolumeChange(Number(event.target.value))}
+          className="appearance-none w-[40%] [&::-webkit-slider-runnable-track]:appearance-none [&::-webkit-slider-runnable-track]:bg-[#FF2A70] [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:w-4.5 [&::-webkit-slider-thumb]:h-4.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:-mt-1.75 [&::-moz-range-track]:bg-[#FF2A70] [&::-moz-range-track]:h-1 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:w-4.5 [&::-moz-range-thumb]:h-4.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0"
+        />
       </figure>
     </section>
   );
