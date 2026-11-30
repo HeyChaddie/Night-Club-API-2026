@@ -10,12 +10,12 @@ export default function LatestVideo() {
   const videos = ["/assets/media/video-crowd.mp4", "/assets/media/video-dj-crowd-2.mp4", "/assets/media/video-dj-crowd1.mp4"];
 
   return (
-    <section className="bg-black flex flex-col items-center py-20">
-      <h1 className="text-white text-4xl tracking-widest ">LATEST VIDEO</h1>
+    <section className="bg-black flex flex-col items-center">
+      <h1 className="text-white text-2xl tracking-widest font-bold">LATEST VIDEO</h1>
 
-      <img src="/assets/bottom_line.png" alt="" />
+      <img src="/assets/bottom_line2.png" alt="" />
 
-      <div className="mt-10 w-full max-w-4xl overflow-hidden">
+      <div className="m-8 w-full max-w-4xl overflow-hidden">
         <div className="flex transition-transform duration-500" style={{ transform: `translateX(-${slide * 100}%)` }}>
           {videos.map((video) => (
             <video key={video} src={video} controls className="w-full flex-shrink-0" />
