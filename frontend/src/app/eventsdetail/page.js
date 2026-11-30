@@ -20,7 +20,9 @@ export default function eventsdetail({ searchParams }) {
 
 async function FetchDetailData({ searchParams }) {
   const { id } = await searchParams;
-  const response = await fetch(`https://night-club-api-2026-dqsb.onrender.com/events/${id}`);
+  const response = await fetch(`https://night-club-api-2026-dqsb.onrender.com/events/${id}`, {
+    method: "GET",
+  });
 
   const detailevent = await response.json();
 

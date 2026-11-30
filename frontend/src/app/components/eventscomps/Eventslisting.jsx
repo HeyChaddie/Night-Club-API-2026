@@ -18,7 +18,9 @@ const Eventslisting = () => {
 export default Eventslisting;
 
 const Eventlistingdata = async () => {
-  const response = await fetch("https://night-club-api-2026-dqsb.onrender.com/events");
+  const response = await fetch("https://night-club-api-2026-dqsb.onrender.com/events", {
+    method: "GET",
+  });
 
   const data = await response.json();
 
