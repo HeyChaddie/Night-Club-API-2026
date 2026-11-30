@@ -58,13 +58,17 @@ export default function Ejere() {
               <FaInstagram />
             </div>
           </div>
-          <div className="m-4 flex justify-center gap-4 text-white">
-            <button type="button" onClick={showPrevious}>
-              Forrige
-            </button>
-            <button type="button" onClick={showNext}>
-              Næste
-            </button>
+          <div className="m-4 flex justify-center gap-4 text-white" aria-label="Vælg ejer">
+            {owners.map((owner, index) => (
+              <button
+                key={owner.name}
+                type="button"
+                onClick={() => setSlide(index)}
+                aria-label={`Vis ${owner.name}`}
+                aria-current={slide === index ? "true" : undefined}
+                className={`h-5 w-5 cursor-pointer ${slide === index ? "bg-[#FF2A70]" : "bg-white"}`}
+              />
+            ))}
           </div>
         </div>
       </section>
