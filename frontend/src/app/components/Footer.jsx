@@ -3,13 +3,23 @@
 import { FaFacebookSquare } from "react-icons/fa";
 import { FaSnapchatGhost } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
+import Link from "next/link";
+import Image from "next/image";
 
 export function Footer() {
   return (
     <footer className="relative text-white text-center p-6 bg-[url('/assets/bg/footerbg.jpg')] bg-cover bg-center bg-no-repeat justify-center items-center">
       <div className="absolute inset-0 bg-black/75"></div>
       <div className="relative z-10 md:hidden">
-        <img src="/assets/logo.png" alt="Logo" className="mx-auto h-12 w-auto mb-4 p-2" />
+        <Link href="/">
+          <Image
+            src="/assets/icon/Logo_main.svg"
+            alt="Logo"
+            height={50}
+            width={50}
+            className="mx-auto h-12 w-auto mb-4 p-2"
+          />
+        </Link>
         <h1 className=" text-2xl font-bold mb-2 text-pink-500 m-12">LOCATION</h1>
         <p>Kompagnistræde 278</p>
         <p>1265 København H</p>
@@ -67,13 +77,17 @@ export function Footer() {
             <h1 className=" text-l font-bold mb-2 text-pink-500">RECENT POSTS</h1>
             <div className="flex justify-center space-x-4 mb-4">
               <div className="flex flex-col justify-center mx-auto">
-                <p className="text-white text-sm">It is a long established fact that a reader will be distracted by the readable... </p>
+                <p className="text-white text-sm">
+                  It is a long established fact that a reader will be distracted by the readable...{" "}
+                </p>
                 <p className="text-grey text-sm text-pink-500">5 hours ago</p>
               </div>
             </div>
             <div className="flex justify-center space-x-4 mb-4">
               <div className="flex flex-col justify-center mx-auto">
-                <p className="text-white text-sm">It is a long established fact that a reader will be distracted by the readable... </p>
+                <p className="text-white text-sm">
+                  It is a long established fact that a reader will be distracted by the readable...{" "}
+                </p>
                 <p className="text-grey text-sm text-pink-500">5 hours ago</p>
               </div>
             </div>
