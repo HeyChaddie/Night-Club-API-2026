@@ -18,7 +18,9 @@ const Maingallery = () => {
 export default Maingallery;
 
 const GalleryData = async () => {
-  const response = await fetch("https://night-club-api-2026-dqsb.onrender.com/gallery");
+  const response = await fetch("https://night-club-api-2026-dqsb.onrender.com/gallery", {
+    method: "GET",
+  });
 
   const data = await response.json();
 
