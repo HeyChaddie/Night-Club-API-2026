@@ -9,7 +9,6 @@ import TracksGallery from "./TracksGallery";
 // To Do:
 // Lav markup til mobil
 // Lav markup til desktop
-// Lav karussel til galleri (slideshow fra 2. semester)
 // Få progress-barer til at virke
 
 // array til sange
@@ -34,9 +33,21 @@ const tracks = [
   },
   {
     id: "4",
-    title: "None",
+    title: "Euphoria 2",
     cover: "/assets/content-img/track5.jpg",
     audio: "/assets/media/euphoria.mp3",
+  },
+  {
+    id: "5",
+    title: "Black Box Funky 2",
+    cover: "/assets/content-img/track1.jpg",
+    audio: "/assets/media/black-box-funky.mp3",
+  },
+  {
+    id: "6",
+    title: "Fashion Red Tape 2",
+    cover: "/assets/content-img/track4.jpg",
+    audio: "/assets/media/fashion-red-tape.mp3",
   },
 ];
 
@@ -140,7 +151,7 @@ const NightClubTrack = () => {
           onMuteClick={setIsMuted}
         />
 
-        <TracksGallery />
+        <TracksGallery tracks={tracks} />
       </figure>
     </section>
   );
