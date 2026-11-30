@@ -12,9 +12,10 @@ const FeaturedEvents = () => {
     // skal gøres responsivt
     // mangler gap mellem hover og bjælke i animation
 
-    <section className="bg-black/60 bg-[url(/assets/bg/slider_bg_overlay.png)] bg-blend-overlay bg-cover text-white p-8">
-      <h2 className="block md:hidden font-medium text-[32px] text-center uppercase">Events of the Month</h2>
-      <h2 className="hidden md:block font-medium text-[32px] text-center uppercase">Featured Events</h2>
+    <section className="bg-black/60 bg-[url(/assets/bg/slider_bg_overlay.png)] bg-blend-overlay bg-cover text-white p-4">
+      <h2 className="block md:hidden font-medium text-2xl text-center uppercase tracking-widest p-4">Featured Events</h2>
+      <h2 className="hidden md:block font-medium text-2xl text-center uppercase tracking-widest p-4">Events of the Month</h2>
+      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto mb-10" />
 
       {/* mangler komponent til streg */}
 

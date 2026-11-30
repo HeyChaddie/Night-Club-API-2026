@@ -1,6 +1,5 @@
 import FeaturedEvents from "./components/homecomps/FeaturedEvents";
 import Test from "./components/test";
-import Recentblogs from "./components/homecomps/Recentblogs";
 import Maingallery from "./components/homecomps/Maingallery";
 import LatestVideo from "./components/homecomps/Latestvideo";
 import Ejere from "./components/homecomps/Ejere";
@@ -20,7 +19,6 @@ export default function Home() {
       <Maingallery />
       <LatestVideo />
       <Ejere />
-      <Recentblogs />
       <Footer />
     </>
   );
