@@ -4,9 +4,9 @@ import Image from "next/image";
 const Maingallery = () => {
   return (
     <section className="flex flex-col justify-center items-center bg-black">
-      <h2 className="tracking-wider text-2xl font-bold text-white mt-20">NIGHT CLUB GALLERY</h2>
-      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} />
-      <div className="w-full grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-0 md:grid-cols-3 lg:grid-cols-4 mb-20 mt-20">
+      <h2 className="tracking-widest text-2xl font-bold text-white mt-8">NIGHT CLUB GALLERY</h2>
+      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto" />
+      <div className="w-full grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-0 md:grid-cols-3 lg:grid-cols-4 m-8">
         <Suspense fallback={<p className="text-white">Loading...</p>}>
           <GalleryData />
         </Suspense>
