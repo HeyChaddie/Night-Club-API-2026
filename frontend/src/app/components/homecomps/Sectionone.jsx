@@ -7,16 +7,8 @@ const Sectionone = () => {
     <>
       <section className="bg-black p-4 flex justify-center">
         <div className="p-4 flex flex-col items-center justify-center w-full gap-4 max-w-300">
-          <h2 className="tracking-wider text-2xl font-bold text-white">
-            WELCOME IN NIGHT<span className="text-[#C21D53]">CLUB</span>
-          </h2>
-          <Image
-            src="/assets/bottom_line2.png"
-            alt="Decorative bottom line"
-            width={300}
-            height={100}
-            className="mb-10"
-          />
+          <h2 className="w-full text-center tracking-widest text-2xl font-bold text-white">WELCOME IN NIGHTCLUB</h2>
+          <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto mb-10" />
           <div className=" flex flex-col sm:flex-row justify-between gap-5 w-full">
             <div className="bg-[url('/assets/content-img/thumb1.jpg')] bg-cover bg-center h-100 w-full">
               <div className="overflow-hidden relative group w-full h-full p-5 flex flex-col justify-center items-center gap-5 transition duration-400 ease-in-out hover:bg-black hover:border-t-3 hover:border-b-3 border-[#C21D53]">
