@@ -27,8 +27,8 @@ const TracksGallery = ({ tracks }) => {
   const galleryTracks = [...tracks.slice(galleryIndex), ...tracks.slice(0, galleryIndex)];
 
   return (
-    <figure className="grid grid-cols-2 md:grid-cols-[auto_1fr_auto] items-center gap-2.5 mt-10">
-      <article className="flex w-full min-w-0 overflow-hidden col-span-2 row-start-1 md:col-span-1 md:col-start-2">
+    <figure className="relative grid grid-cols-2 md:grid-cols-1 md:col-span-2 items-center gap-2.5 mt-10 md:mt-0">
+      <article className="flex w-full min-w-0 overflow-hidden col-span-2 row-start-1 md:col-span-1 md:col-start-1">
         {galleryTracks.map((track, index) => (
           <Image
             key={track.id}
@@ -41,11 +41,19 @@ const TracksGallery = ({ tracks }) => {
         ))}
       </article>
 
-      <button type="button" onClick={prevTrackGallery} className="flex justify-center items-center w-12 h-12 border-2">
+      <button
+        type="button"
+        onClick={prevTrackGallery}
+        className="flex justify-center items-center w-12 h-12 border-2 justify-self-end md:absolute md:right-full md:mr-2.5"
+      >
         <IoCaretBack className="text-3xl" />
       </button>
 
-      <button type="button" onClick={nextTrackGallery} className="flex justify-center items-center w-12 h-12 border-2">
+      <button
+        type="button"
+        onClick={nextTrackGallery}
+        className="flex justify-center items-center w-12 h-12 border-2 justify-self-start md:absolute md:left-full md:ml-2.5"
+      >
         <IoCaretForward className="text-3xl" />
       </button>
     </figure>

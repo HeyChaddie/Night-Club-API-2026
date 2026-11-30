@@ -122,34 +122,46 @@ const NightClubTrack = () => {
   };
 
   return (
-    <section className="flex flex-col justify-center items-center bg-black text-white">
-      <header className="flex flex-col justify-center items-center mt-10">
+    <section className="flex flex-col justify-center items-center bg-black text-white py-10">
+      <header className="flex flex-col justify-center items-center">
         <h2 className="uppercase text-[32px] font-medium tracking-[7.5%]">Night Club Track</h2>
         <Image src="/assets/bottom_line2.png" alt="Pink bottom line" width={100} height={100} className="w-80" />
       </header>
 
-      <figure className="flex flex-col justify-center items-center">
-        <TrackProgress title={tracks[trackIndex].title} trackProgress={trackProgress} trackDuration={trackDuration} onSeek={seekTrack} />
-
-        <audio
-          src={tracks[trackIndex].audio}
-          ref={audioRef}
-          muted={isMuted}
-          onTimeUpdate={updateProgressBar}
-          onLoadedMetadata={updateDuration}
-          preload="none"
-        ></audio>
-
-        <AudioControls
-          isPlaying={isPlaying}
-          onPlayPauseClick={setIsPlaying}
-          onPrevClick={toPrevTrack}
-          onNextClick={toNextTrack}
-          isShuffled={isShuffled}
-          onShuffleClick={shuffle}
-          isMuted={isMuted}
-          onMuteClick={setIsMuted}
+      <figure className="grid grid-cols-1 justify-center items-center md:grid-cols-[1fr_3fr] w-full md:px-20 md:mt-10">
+        <Image
+          src={tracks[trackIndex].cover}
+          alt={tracks[trackIndex].title}
+          width={100}
+          height={100}
+          className="hidden md:block w-full h-auto md:self-end"
         />
+
+        <div className="min-w-0 md:pl-8">
+          <TrackProgress title={tracks[trackIndex].title} trackProgress={trackProgress} trackDuration={trackDuration} onSeek={seekTrack} />
+
+          <audio
+            src={tracks[trackIndex].audio}
+            ref={audioRef}
+            muted={isMuted}
+            onTimeUpdate={updateProgressBar}
+            onLoadedMetadata={updateDuration}
+            preload="none"
+          ></audio>
+
+          <AudioControls
+            isPlaying={isPlaying}
+            onPlayPauseClick={setIsPlaying}
+            onPrevClick={toPrevTrack}
+            onNextClick={toNextTrack}
+            isShuffled={isShuffled}
+            onShuffleClick={shuffle}
+            isMuted={isMuted}
+            onMuteClick={setIsMuted}
+            trackProgress={trackProgress}
+            trackDuration={trackDuration}
+          />
+        </div>
 
         <TracksGallery tracks={tracks} />
       </figure>
