@@ -6,7 +6,6 @@ import TrackProgress from "./TrackProgress";
 import AudioControls from "./AudioControls";
 import TracksGallery from "./TracksGallery";
 
-// array til sange
 const tracks = [
   {
     id: "1",
@@ -130,8 +129,14 @@ const NightClubTrack = () => {
     setVolume(newVolume);
   };
 
+  const playSelectedTrack = (id) => {
+    const selectedTrack = tracks.findIndex((track) => track.id === id);
+    setTrackIndex(selectedTrack);
+    setIsPlaying(true);
+  };
+
   return (
-    <section className="flex flex-col justify-center items-center bg-black text-white py-10">
+    <section className="flex flex-col justify-center items-center bg-black text-white py-20">
       <header className="flex flex-col justify-center items-center">
         <h2 className="uppercase text-[32px] font-medium tracking-[7.5%]">Night Club Track</h2>
         <Image src="/assets/bottom_line2.png" alt="Pink bottom line" width={100} height={100} className="w-80" />
@@ -176,13 +181,10 @@ const NightClubTrack = () => {
           />
         </div>
 
-        <TracksGallery tracks={tracks} />
+        <TracksGallery tracks={tracks} playSelectedTrack={playSelectedTrack} />
       </figure>
     </section>
   );
 };
 
 export default NightClubTrack;
-
-// icon: music_loader.gif (noget suspense/fallback når der skiftes mellem sange?), Play_btn.svg, Play.svg
-// loader: madbars.gif
