@@ -8,23 +8,41 @@ import { useState } from "react";
 const ContactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters long"),
   email: z.string().email("Invalid email address"),
-  comment: z.string().min(5, "Comment must be at least 5 characters long"),
+  content: z.string().min(5, "Message must be at least 5 characters long"),
 });
 
 const ContactForm = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(ContactFormSchema),
   });
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     console.log(data);
+    let messageData = { ...data, date: new Date().toISOString() };
+    setSubmitError(false);
+    const response = await fetch("https://night-club-api-2026-dqsb.onrender.com/contact_messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(messageData),
+    });
+
+    if (!response.ok) {
+      console.error("Failed to send message");
+      setSubmitError(true);
+      return;
+    }
     setIsModalOpen(true);
+    reset();
   };
 
   return (
@@ -47,15 +65,16 @@ const ContactForm = () => {
         />
         {errors.email && <p className="text-red-500">{errors.email.message}</p>}
         <textarea
-          placeholder="Your Comment"
-          {...register("comment")}
+          placeholder="Your Message"
+          {...register("content")}
           required
           className="border border-solid border-white placeholder:text-white px-6 py-7 min-h-80"
         ></textarea>
-        {errors.comment && <p className="text-red-500">{errors.comment.message}</p>}
+        {errors.content && <p className="text-red-500">{errors.content.message}</p>}
         <button type="submit" className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-15 py-3 active:text-[#FF2A70]">
           SEND
         </button>
+        {submitError && <p className="text-red-500 mt-4">Failed to send message. Please try again later.</p>}
       </form>
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
