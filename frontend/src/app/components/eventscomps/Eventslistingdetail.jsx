@@ -55,6 +55,14 @@ const Eventlistingdetail = ({ detailevent }) => {
                 </p>
               ))}
             </div>
+            <div>
+              <h3 className="text-white font-semibold text-[18px]">Lineup:</h3>
+              {detailevent.lineup.map((lineupList, index) => (
+                <p key={index} className="text-white text-[16px] font-medium mt-2">
+                  <span className="text-[#FF2A70]">{lineupList}</span>
+                </p>
+              ))}
+            </div>
           </div>
         </div>
 
