@@ -67,13 +67,17 @@ export function Footer() {
             <h1 className=" text-l font-bold mb-2 text-pink-500">RECENT POSTS</h1>
             <div className="flex justify-center space-x-4 mb-4">
               <div className="flex flex-col justify-center mx-auto">
-                <p className="text-white text-sm">It is a long established fact that a reader will be distracted by the readable... </p>
+                <p className="text-white text-sm">
+                  It is a long established fact that a reader will be distracted by the readable...{" "}
+                </p>
                 <p className="text-grey text-sm text-pink-500">5 hours ago</p>
               </div>
             </div>
             <div className="flex justify-center space-x-4 mb-4">
               <div className="flex flex-col justify-center mx-auto">
-                <p className="text-white text-sm">It is a long established fact that a reader will be distracted by the readable... </p>
+                <p className="text-white text-sm">
+                  It is a long established fact that a reader will be distracted by the readable...{" "}
+                </p>
                 <p className="text-grey text-sm text-pink-500">5 hours ago</p>
               </div>
             </div>

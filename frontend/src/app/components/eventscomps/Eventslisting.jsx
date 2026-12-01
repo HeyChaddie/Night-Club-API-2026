@@ -50,7 +50,6 @@ const Eventlistingdata = async ({ page }) => {
             <div className="flex flex-col p-4 lg:p-8 gap-2">
               <h2 className="text-white text-[30px] lg:text-[26px] font-semibold">{eventlist.title}</h2>
               <h3 className="text-white text-[24px] lg:text-[18px] font-semibold">
-                {/* Her har jeg brugt AI til at finde ud af hvordan jeg omskriver den rå data til forkortede datoer og tid */}
                 {new Date(eventlist.date).toLocaleDateString("en-US", {
                   month: "short",
                   day: "2-digit",
