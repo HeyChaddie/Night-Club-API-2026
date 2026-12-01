@@ -87,7 +87,7 @@ const Eventlistingdetail = ({ detailevent }) => {
           </h3>
         </Link>
       </div>
-      <Eventscomments />
+      <Eventscomments eventId={detailevent.id} />
     </section>
   );
 };
