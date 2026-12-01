@@ -1,3 +1,4 @@
+import NightClubTrack from "./components/homecomps/NightClubTrack";
 import FeaturedEventsList from "./components/homecomps/FeaturedEventsList";
 import Maingallery from "./components/homecomps/Maingallery";
 import LatestVideo from "./components/homecomps/Latestvideo";
@@ -19,6 +20,7 @@ export default function Home() {
         <FeaturedEventsList />
       </Suspense>
       <Maingallery />
+      <NightClubTrack />
       <LatestVideo />
       <Ejere />
       <Newsletter />
