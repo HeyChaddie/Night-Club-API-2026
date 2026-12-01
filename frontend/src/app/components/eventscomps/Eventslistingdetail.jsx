@@ -23,7 +23,6 @@ const Eventlistingdetail = ({ detailevent }) => {
             <h2 className="text-white text-[26px] lg:text-[30px] font-semibold">{detailevent.title}</h2>
             <p className="text-white text-[16px] font-medium">{detailevent.excerpt}</p>
             <p className="text-white text-[18px] lg:text-[20px] font-semibold">
-              {/* Her har jeg brugt AI til at finde ud af hvordan jeg omskriver den rå data til forkortede datoer og tid */}
               {new Date(detailevent.date).toLocaleDateString("en-US", {
                 month: "short",
                 day: "2-digit",

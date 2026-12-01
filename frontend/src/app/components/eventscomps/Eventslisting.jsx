@@ -1,13 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-// Pagination lavet er ved hjælp af AI step by step,
-// for at få en bedre forståelse, ved bruget af
-// searchParams og bruget af de skiftende sider med Link.
-//
-// Hentning af data fra API er ikke ved brug af AI,
-// men genbruft kode fra andre projekter.
-
 const Eventslisting = async ({ searchParams }) => {
   const params = await searchParams;
   const page = Number(params?.page) || 1;
@@ -57,7 +50,6 @@ const Eventlistingdata = async ({ page }) => {
             <div className="flex flex-col p-4 lg:p-8 gap-2">
               <h2 className="text-white text-[30px] lg:text-[26px] font-semibold">{eventlist.title}</h2>
               <h3 className="text-white text-[24px] lg:text-[18px] font-semibold">
-                {/* Her har jeg brugt AI til at finde ud af hvordan jeg omskriver den rå data til forkortede datoer og tid */}
                 {new Date(eventlist.date).toLocaleDateString("en-US", {
                   month: "short",
                   day: "2-digit",
