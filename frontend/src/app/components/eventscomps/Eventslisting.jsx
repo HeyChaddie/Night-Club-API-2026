@@ -1,13 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-// Pagination lavet er ved hjælp af AI step by step,
-// for at få en bedre forståelse, ved bruget af
-// searchParams og bruget af de skiftende sider med Link.
-//
-// Hentning af data fra API er ikke ved brug af AI,
-// men genbruft kode fra andre projekter.
-
 const Eventslisting = async ({ searchParams }) => {
   const params = await searchParams;
   const page = Number(params?.page) || 1;
