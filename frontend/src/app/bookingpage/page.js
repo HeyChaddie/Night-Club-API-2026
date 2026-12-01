@@ -1,9 +1,15 @@
-import Test from "../components/test";
+import Header from "../components/Header";
+import Booktableheader from "../components/bookingcomps/Booktableheader";
+import Booktable from "../components/bookingcomps/Booktable";
+import { Footer } from "../components/Footer";
 
 export default function bookingpage() {
   return (
     <>
-      <Test />
+      <Header />
+      <Booktableheader />
+      <Booktable />
+      <Footer />
     </>
   );
 }
