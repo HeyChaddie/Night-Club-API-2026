@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 
 const ContactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters long"),
@@ -11,6 +12,8 @@ const ContactFormSchema = z.object({
 });
 
 const ContactForm = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -21,6 +24,7 @@ const ContactForm = () => {
 
   const onSubmit = (data) => {
     console.log(data);
+    setIsModalOpen(true);
   };
 
   return (
@@ -53,6 +57,20 @@ const ContactForm = () => {
           SEND
         </button>
       </form>
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
+          <div className="flex flex-col bg-black border border-solid border-white text-white p-6">
+            <h2 className="text-xl font-bold mb-4">Message Sent!</h2>
+            <p>Your message has been sent successfully.</p>
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 active:text-[#FF2A70] mt-8"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
