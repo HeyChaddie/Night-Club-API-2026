@@ -20,6 +20,7 @@ const AudioControls = ({
   volume,
   onVolumeChange,
 }) => {
+  // AI: Forklaring af formatTime
   const formatTime = (time) => {
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60)
@@ -59,6 +60,7 @@ const AudioControls = ({
         </button>
       </figure>
 
+      {/* AI: Vejledning til mute-funktionalitet */}
       <figure className="flex justify-center items-center w-full md:justify-end gap-4 mt-5 md:mt-0">
         {isMuted || volume === 0 ? (
           <button type="button" aria-label="Unmute" onClick={() => onMuteClick(false)}>

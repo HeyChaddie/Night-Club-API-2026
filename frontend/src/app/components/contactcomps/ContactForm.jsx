@@ -12,6 +12,7 @@ const ContactFormSchema = z.object({
 });
 
 const ContactForm = () => {
+  // AI: Vejledning til brug af state til at styre visning af modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitError, setSubmitError] = useState(false);
 
@@ -24,6 +25,7 @@ const ContactForm = () => {
     resolver: zodResolver(ContactFormSchema),
   });
 
+  // AI: Vejledning til POST-request, samt hjælp til opsætning af new Date()
   const onSubmit = async (data) => {
     console.log(data);
     let messageData = { ...data, date: new Date().toISOString() };
@@ -41,6 +43,7 @@ const ContactForm = () => {
       setSubmitError(true);
       return;
     }
+    // AI: Vejledning til at vise modal efter afsendelse af besked og nulstille formularen
     setIsModalOpen(true);
     reset();
   };
@@ -79,6 +82,7 @@ const ContactForm = () => {
         </button>
         {submitError && <p className="text-red-500 mt-4">Failed to send message. Please try again later.</p>}
       </form>
+      {/* AI: Hjælp til opsætning af modal med conditional rendering */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
           <div className="flex flex-col bg-black border border-solid border-white text-white p-6">

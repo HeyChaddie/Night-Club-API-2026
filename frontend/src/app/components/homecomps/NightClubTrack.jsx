@@ -46,6 +46,8 @@ const tracks = [
 ];
 
 const NightClubTrack = () => {
+  // AI: Vejledning til logisk rækkefølge på opbygning af sektionen, samt forklaring af useRef
+
   const [trackIndex, setTrackIndex] = useState(0);
   const [trackProgress, setTrackProgress] = useState(0);
   const [trackDuration, setTrackDuration] = useState(0);
@@ -55,6 +57,7 @@ const NightClubTrack = () => {
   const [isShuffled, setIsShuffled] = useState(false);
   const audioRef = useRef(null);
 
+  // AI: Vejledning til implementering af progress bar, herunder aflæsning af afspilningstid, varighed og seek-funktionalitet
   const updateProgressBar = () => {
     setTrackProgress(audioRef.current.currentTime);
   };
@@ -68,6 +71,7 @@ const NightClubTrack = () => {
     setTrackProgress(newTime);
   };
 
+  // AI: Vejledning til forenkling af funktionerne toPrevTrack og toNextTrack
   const toPrevTrack = () => {
     if (trackIndex === 0) {
       setTrackIndex(tracks.length - 1);
@@ -92,6 +96,7 @@ const NightClubTrack = () => {
     setIsPlaying(true);
   };
 
+  // AI: Vejledning og forklaring af useEffect
   useEffect(() => {
     if (isPlaying) {
       audioRef.current.play();
@@ -108,6 +113,7 @@ const NightClubTrack = () => {
     }
   };
 
+  // AI: Hjælp til fejlrettelse af progress bar, herunder forslag til at bruge readyState
   useEffect(() => {
     if (audioRef.current.readyState >= 1) {
       updateDuration();
@@ -119,6 +125,7 @@ const NightClubTrack = () => {
     setVolume(newVolume);
   };
 
+  // AI: Vejledning til play-funktionalitet i TracksGallery, herunder brug af id og findIndex()
   const playSelectedTrack = (id) => {
     const selectedTrack = tracks.findIndex((track) => track.id === id);
     setTrackIndex(selectedTrack);
@@ -132,6 +139,7 @@ const NightClubTrack = () => {
         <Image src="/assets/bottom_line2.png" alt="Pink bottom line" width={100} height={100} className="w-80" />
       </header>
 
+      {/* AI: Vejledning til responsivt design gennem omstrukturering af markup og placering af komponenter på mobil og desktop */}
       <figure className="grid grid-cols-1 justify-center items-center md:grid-cols-[1fr_3fr] w-full md:px-20 md:mt-10">
         <Image
           src={tracks[trackIndex].cover}
