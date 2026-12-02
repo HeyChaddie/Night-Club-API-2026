@@ -37,8 +37,8 @@ export default function Bookatableform() {
   }
   return (
     <section className="mx-auto flex w-full items-center justify-center bg-black px-2 py-4 text-white">
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center p-4">
-        <h1 className="text-2xl font-bold">BOOK A TABLE</h1>
+      <div className="mx-auto flex w-full max-w-4xl flex-col text-center p-4">
+        <h1 className="text-left text-2xl font-bold tracking-widest">BOOK A TABLE</h1>
         <form className="mt-4 grid w-full grid-cols-1 gap-6 text-left" onSubmit={handleSubmit}>
           <div className="flex w-full flex-col gap-4 md:flex-row md:gap-4">
             <label className="flex w-full">
