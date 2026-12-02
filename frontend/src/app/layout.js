@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="da" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="da" className={`${ubuntu.variable} h-full antialiased`}>
       <body className="min-h-full bg-black flex flex-col justify-between">
         {children}
         <Toaster position="top-center" richColors />
