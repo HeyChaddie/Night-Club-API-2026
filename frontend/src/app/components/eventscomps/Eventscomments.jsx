@@ -8,7 +8,7 @@ const Eventscomments = ({ eventId }) => {
         <h2 className="font-bold text-[26px] mb-5">COMMENTS</h2>
         <Commentdata eventId={eventId} />
         <h2 className="font-bold text-[26px] mb-5">LEAVE A COMMENT</h2>
-        <Commentbox />
+        <Commentbox eventId={eventId} />
       </Suspense>
     </div>
   );
