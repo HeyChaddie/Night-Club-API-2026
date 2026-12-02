@@ -13,6 +13,8 @@ export default function Topheader() {
           <a href="/eventspage" className="m-4 p-4 outline outline-white font-medium text-lg tracking-[2%]">
             VIEW EVENTS
           </a>
+          {/* Der er blevet sparret med AI i forhold til hvordan man laver hover effect, som man kan se virkede der ikke helt som forventet
+           //Der er blevet lagt video ind på ChatGPT, og det er dette resultat den er kommet med */}
           <a
             href="/bookingpage"
             className="relative overflow-hidden

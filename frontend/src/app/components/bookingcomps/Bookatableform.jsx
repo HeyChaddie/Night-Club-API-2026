@@ -23,17 +23,17 @@ export default function Bookatableform() {
           comment: formData.get("comment"),
         }),
       });
-
+      /* Der er blevet sparret med AI i forhold til hvordan man sætter toast op*/
       if (response.ok) {
-        toast.success("Dit bord er nu reserveret!");
+        toast.success("Your table reservation has been confirmed!");
         form.reset();
       } else {
         const result = await response.json();
 
-        toast.error(result?.error?.message || "Bordet kunne ikke reserveres.");
+        toast.error(result?.error?.message || "The table could not be reserved.");
       }
     } catch {
-      toast.error("Der kunne ikke oprettes forbindelse. Prøv igen senere.");
+      toast.error("Could not establish connection. Please try again later.");
     }
   }
   return (

@@ -5,7 +5,7 @@ export default function Newsletter() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    let message = "Tilmeldingen kunne ikke gennemføres. Prøv igen.";
+    let message = "Subscription could not be processed. Please try again.";
 
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/newsletters`, {
@@ -15,11 +15,11 @@ export default function Newsletter() {
       });
 
       if (response.ok) {
-        message = "Tak for din tilmelding! Tjek din indbakke.";
+        message = "Thank you for subscribing, you will now receive our newsletter!";
         form.reset();
       }
     } catch {
-      message = "Der kunne ikke oprettes forbindelse. Prøv igen senere.";
+      message = "Could not establish connection. Please try again later.";
     }
 
     window.alert(message);

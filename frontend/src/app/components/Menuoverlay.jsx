@@ -13,6 +13,7 @@ export function Menuoverlay({ open, onClose }) {
   }
 
   return (
+    /* Der er blevet sparret med AI i forhold til hvordan man laver overlay, som senere også er blevet brugt i footer commponenten og ejere komponenten */
     <div
       id="mobile-menu"
       className="fixed inset-0 z-50 flex flex-col bg-[url('/assets/bg/header_bg_2.jpg')] bg-cover bg-center bg-no-repeat  p-6 text-white"
