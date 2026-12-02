@@ -4,7 +4,7 @@ const SliderSquareBtns = ({ activeFeaturedEvent, setActiveFeaturedEvent, related
   return (
     <div
       onClick={() => setActiveFeaturedEvent(relatedIndex)}
-      className={`w-5 h-5 cursor-pointer ${activeFeaturedEvent == relatedIndex ? "bg-[#FF2A70]" : "bg-white"}`}
+      className={`w-5 h-5 cursor-pointer ${activeFeaturedEvent == relatedIndex ? "bg-accent" : "bg-white"}`}
     ></div>
   );
 };

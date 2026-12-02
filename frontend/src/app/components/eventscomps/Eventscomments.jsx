@@ -30,7 +30,7 @@ const Commentdata = async ({ eventId }) => {
       <div key={eventcomments.id} className="flex flex-col gap-4 mb-[50px]">
         <p className="text-[16px] font-semibold">
           {eventcomments.name} -{" "}
-          <span className="text-[#FF2A70]">
+          <span className="text-accent">
             Posted{" "}
             {new Date(eventcomments.date).toLocaleDateString("en-US", {
               month: "short",

@@ -35,17 +35,17 @@ const TracksGallery = ({ tracks, playSelectedTrack }) => {
             <Image src={track.cover} alt={track.title} width={100} height={100} className="w-full" />
             {index === 2 && (
               <div className="absolute inset-0 bg-black/30 overflow-hidden w-full flex flex-col">
-                <div className="absolute bg-[#FF2A70] p-10 rotate-45 top-5 left-5 -translate-15"></div>
+                <div className="absolute bg-accent p-10 rotate-45 top-5 left-5 -translate-15"></div>
 
                 <button aria-label={`Play ${track.title}`} onClick={() => playSelectedTrack(track.id)} className="relative w-full h-full">
-                  <FaRegPlayCircle className="absolute inset-0 m-auto text-5xl text-[#FF2A70] cursor-pointer" />
+                  <FaRegPlayCircle className="absolute inset-0 m-auto text-5xl text-accent cursor-pointer" />
                 </button>
 
                 <div className="bg-black mt-auto text-center py-2 translate-y-10t">
                   <h3 className="uppercase font-medium max-w-[50%] mx-auto truncate">{track.title}</h3>
                 </div>
 
-                <div className="absolute bg-[#FF2A70] p-10 rotate-45 bottom-5 right-5 translate-15"></div>
+                <div className="absolute bg-accent p-10 rotate-45 bottom-5 right-5 translate-15"></div>
               </div>
             )}
           </div>
