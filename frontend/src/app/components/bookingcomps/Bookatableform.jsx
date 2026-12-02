@@ -1,11 +1,13 @@
 "use client";
 
+import { toast } from "sonner";
+
 export default function Bookatableform() {
   async function handleSubmit(event) {
     event.preventDefault();
+
     const form = event.currentTarget;
     const formData = new FormData(form);
-    let message = "Booking kunne ikke gennemføres. Prøv igen.";
 
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/reservations`, {
@@ -23,17 +25,16 @@ export default function Bookatableform() {
       });
 
       if (response.ok) {
-        message = "Dit bord er nu reserveret.";
+        toast.success("Dit bord er nu reserveret!");
         form.reset();
       } else {
         const result = await response.json();
-        message = result?.error?.message || "Bordet kunne ikke reserveres.";
+
+        toast.error(result?.error?.message || "Bordet kunne ikke reserveres.");
       }
     } catch {
-      message = "Der kunne ikke oprettes forbindelse. Prøv igen senere.";
+      toast.error("Der kunne ikke oprettes forbindelse. Prøv igen senere.");
     }
-
-    window.alert(message);
   }
   return (
     <section className="mx-auto flex w-full items-center justify-center bg-black px-2 py-4 text-white">
@@ -66,7 +67,7 @@ export default function Bookatableform() {
           </div>
           <div className="flex w-full flex-col gap-4 md:flex-row md:gap-4">
             <label className="flex w-full flex-col gap-1">
-              <input className="w-full p-3 text-white outline-solid" placeholder="Choose Night" type="number" name="date" required />
+              <input className="w-full p-3 text-white outline-solid" placeholder="Choose Night" type="date" name="date" required />
             </label>
             <label className="flex w-full flex-col gap-1">
               <input className="w-full p-3 text-white outline-solid" placeholder="Your Contact Number" type="tel" name="phone" required />
