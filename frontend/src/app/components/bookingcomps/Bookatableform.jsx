@@ -36,19 +36,19 @@ export default function Bookatableform() {
     window.alert(message);
   }
   return (
-    <section className="flex w-full items-center justify-center bg-black p-4 text-white">
-      <div className=" flex-col items-center text-center">
+    <section className="mx-auto flex w-full items-center justify-center bg-black px-2 py-4 text-white">
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center p-4">
         <h1 className="text-2xl font-bold">BOOK A TABLE</h1>
-        <form className="mt-4 grid grid-cols-1 gap-6 text-left" onSubmit={handleSubmit}>
-          <div className="flex flex-col gap-4 md:flex-row md:gap-4">
-            <label className="flex ">
-              <input className="p-3 text-white outline-solid" placeholder="Your Name" type="text" name="name" required />
+        <form className="mt-4 grid w-full grid-cols-1 gap-6 text-left" onSubmit={handleSubmit}>
+          <div className="flex w-full flex-col gap-4 md:flex-row md:gap-4">
+            <label className="flex w-full">
+              <input className="w-full p-3 text-white outline-solid" placeholder="Your Name" type="text" name="name" required />
             </label>
-            <label className="flex">
-              <input className="p-3 text-white outline-solid" placeholder="Your Email" type="email" name="email" required />
+            <label className="flex w-full">
+              <input className="w-full p-3 text-white outline-solid" placeholder="Your Email" type="email" name="email" required />
             </label>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
             <label className="block">
               <input
                 className="w-full p-3 text-white outline-solid"
@@ -64,19 +64,23 @@ export default function Bookatableform() {
               <input className="w-full p-3 text-white outline-solid" placeholder="Number of Guests" type="number" name="guests" min="1" required />
             </label>
           </div>
-          <div className="flex flex-col gap-4 md:flex-row md:gap-4">
-            <label className="flex flex-col gap-1">
-              <input className="p-3 text-white outline-solid" placeholder="Choose Night" type="number" name="date" required />
+          <div className="flex w-full flex-col gap-4 md:flex-row md:gap-4">
+            <label className="flex w-full flex-col gap-1">
+              <input className="w-full p-3 text-white outline-solid" placeholder="Choose Night" type="number" name="date" required />
             </label>
-            <label className="flex flex-col gap-1">
-              <input className="p-3 text-white outline-solid" placeholder="Your Contact Number" type="tel" name="phone" required />
+            <label className="flex w-full flex-col gap-1">
+              <input className="w-full p-3 text-white outline-solid" placeholder="Your Contact Number" type="tel" name="phone" required />
             </label>
           </div>
-          <label className="flex flex-col gap-1">
-            <textarea className="h-40 resize-none p-3 text-left align-top text-white outline-solid" name="comment" placeholder="Your Comment" />
+          <label className="flex w-full flex-col gap-1">
+            <textarea
+              className="h-40 w-full resize-none p-3 text-left align-top text-white outline-solid"
+              name="comment"
+              placeholder="Your Comment"
+            />
           </label>
-          <button type="submit" className="cursor-pointer p-4 text-center text-lg font-bold text-white">
-            Reserve
+          <button type="submit" className="ml-auto w-40 cursor-pointer border-t-3 border-b-3 p-4 text-center text-lg font-bold text-white">
+            RESERVE
           </button>
         </form>
       </div>
