@@ -44,7 +44,16 @@ export function Footer() {
       </div>
       <div className="hidden md:flex flex-row justify-center items-center gap-8 text-left">
         <div className="relative z-10 hidden md:block w-xs">
-          <img src="/assets/logo.png" alt="Logo" className="h-12 w-auto mb-4 p-2" />
+          <Link href="/">
+            <Image
+              src="/assets/icon/Logo_main.svg"
+              alt="Logo"
+              height={5}
+              width={5}
+              className="mb-4 h-10 w-auto"
+              style={{ height: 30 }}
+            />
+          </Link>
           <h1 className=" text-m font-bold text-pink-500 ">LOCATION</h1>
           <p className="text-sm">Kompagnistræde 278</p>
           <p className="text-sm">1265 København H</p>
