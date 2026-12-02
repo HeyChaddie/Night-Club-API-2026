@@ -3,6 +3,7 @@ const TrackProgress = ({ title, trackProgress, trackDuration, onSeek }) => {
     <section className="flex flex-col justify-center items-center w-full">
       <h3 className="flex uppercase text-[20px] md:text-2xl font-medium tracking-[2%] mt-10 md:self-start">{title}</h3>
 
+      {/* AI: Forslag til brug af inputfelt, samt styling af dette */}
       <input
         type="range"
         min={0}

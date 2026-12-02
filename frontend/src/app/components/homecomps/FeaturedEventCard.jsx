@@ -16,6 +16,7 @@ const FeaturedEventCard = ({ event }) => {
         className="w-full object-cover"
       />
 
+      {/* AI: Vejledning af hover-animation */}
       <div className="absolute inset-0 overflow-hidden w-full group-hover:bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col border-solid border-t border-b border-accent transition-opacity duration-400 ease-in-out">
         <div className="absolute bg-accent p-10 rotate-45 -top-10 left-5 -translate-15 group-hover:translate-y-0 transition-transform duration-400 ease-in-out"></div>
 

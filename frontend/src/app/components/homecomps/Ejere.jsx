@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { FaFacebookF, FaInstagram, FaSnapchatGhost } from "react-icons/fa";
 
+// AI: Vejledning til at lave API-kald, samt rette props
+
 export default function Ejere({ testimonialData }) {
   const [slide, setSlide] = useState(0);
   const currentOwner = testimonialData[slide];
