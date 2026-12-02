@@ -24,6 +24,9 @@ const Commentdata = async ({ eventId }) => {
   const data = await response.json();
 
   console.log("API RESPONSE:", data);
+  {
+    /* Ai har hjulpet med at kommentarerne skal filtreres efter hvilket event man vælger, så de rigtige kommentarer dukker op */
+  }
   return data
     .filter((comment) => Number(comment.eventId) === Number(eventId))
     .map((eventcomments) => (
