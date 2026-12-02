@@ -8,7 +8,7 @@ const Maingallery = () => {
   return (
     <section className="flex flex-col justify-center items-center pt-20">
       <Script src="https://unpkg.com/aos@2.3.4/dist/aos.js" />
-
+      {/* Ai har hjulpet mig med at sætte det op ift når elementerne i galleriet kommer på skærmen og går fra skærmen. Værdierne kan findes på dokumentationen */}
       <Script id="aos-init">
         {`
           function initAOS() {
@@ -28,7 +28,13 @@ const Maingallery = () => {
       </Script>
 
       <h2 className="tracking-[7.5%] text-[32px] md:text-[38px] font-medium">NIGHT CLUB GALLERY</h2>
-      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto pb-5" />
+      <Image
+        src="/assets/bottom_line2.png"
+        alt="Decorative bottom line"
+        width={300}
+        height={100}
+        className="mx-auto pb-5"
+      />
       <div className="w-full grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-0 md:grid-cols-3 lg:grid-cols-4 m-8">
         <Suspense fallback={<p className="text-white">Loading...</p>}>
           <GalleryData />
