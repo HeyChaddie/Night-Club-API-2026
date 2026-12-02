@@ -30,11 +30,8 @@ export default function Ejere({ testimonialData }) {
             height={currentOwner.asset.height}
             className="mx-auto max-w-full"
           />
-
           <h1 className="text-2xl font-medium tracking-[7.5%] mt-4 uppercase">{currentOwner.name.split(" ")[0]}</h1>
-
           <p className="mt-2 md:text-lg font-medium m-4 max-w-200">{currentOwner.content}</p>
-
           <div className="mt-6 flex flex-row justify-center gap-4">
             <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaFacebookF />
@@ -46,7 +43,7 @@ export default function Ejere({ testimonialData }) {
               <FaInstagram />
             </div>
           </div>
-
+          {/* Der er blevet sparret med AI i forhold til hvordan jeg låner knapperne og sætter dem ind */}
           <div className="mt-10 flex justify-center gap-4" aria-label="Vælg ejer">
             {testimonialData.map((testimonial, index) => (
               <button
