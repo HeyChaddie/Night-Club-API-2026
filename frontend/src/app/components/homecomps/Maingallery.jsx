@@ -6,7 +6,7 @@ import Lightbox from "../Lightbox";
 
 const Maingallery = () => {
   return (
-    <section className="flex flex-col justify-center items-center bg-black">
+    <section className="flex flex-col justify-center items-center pt-20">
       <Script src="https://unpkg.com/aos@2.3.4/dist/aos.js" />
 
       <Script id="aos-init">
@@ -27,8 +27,8 @@ const Maingallery = () => {
         `}
       </Script>
 
-      <h2 className="tracking-widest text-2xl font-bold text-white mt-8">NIGHT CLUB GALLERY</h2>
-      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto" />
+      <h2 className="tracking-[7.5%] text-[32px] md:text-[38px] font-medium">NIGHT CLUB GALLERY</h2>
+      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto pb-5" />
       <div className="w-full grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-0 md:grid-cols-3 lg:grid-cols-4 m-8">
         <Suspense fallback={<p className="text-white">Loading...</p>}>
           <GalleryData />
@@ -55,7 +55,6 @@ const GalleryData = async () => {
           style={{
             backgroundImage: `url("https://night-club-api-2026-dqsb.onrender.com${picture.asset.url}")`,
           }}
-          
           data-aos="fade-right"
           data-aos-offset="300"
           data-aos-easing="ease-in-out"

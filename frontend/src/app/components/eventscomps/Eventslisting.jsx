@@ -60,13 +60,13 @@ const Eventlistingdata = async ({ page }) => {
                   minute: "2-digit",
                 })}
                 {" | "}
-                <span className="text-[#FF2A70]">{eventlist.location}</span>
+                <span className="text-accent">{eventlist.location}</span>
               </h3>
               <p className="text-white text-[18px] lg:text-[16px]  mb-4">{eventlist.description}</p>
             </div>
             <div className="flex justify-center lg:justify-end p-4">
               <Link href={`/eventsdetail?id=${eventlist.id}`}>
-                <h3 className="w-45 lg:w-40 lg:p-3 p-5 flex justify-center text-white text-[20px] lg:text-[16px] font-bold border-t-4 lg:border-t-2 border-b-4 lg:border-b-2 border-white">
+                <h3 className="w-45 lg:w-40 lg:p-3 p-5 flex justify-center text-white text-[20px] lg:text-[16px] font-bold border-t-4 lg:border-t-2 border-b-4 lg:border-b-2 border-white hover:text-accent hover:border-accent transition-colors duration-300">
                   READ MORE
                 </h3>
               </Link>
@@ -75,9 +75,13 @@ const Eventlistingdata = async ({ page }) => {
         </div>
       ))}
 
-      <div className="flex justify-center text-[20px] gap-4 lg:mt-20 lg:flex-row!">
+      <div className="flex justify-center text-[20px] gap-4 lg:mt-20 lg:flex-row! ">
         {Array.from({ length: totalPages }).map((_, index) => (
-          <Link key={index} href={`?page=${index + 1}`} className="text-white">
+          <Link
+            key={index}
+            href={`?page=${index + 1}`}
+            className="hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer"
+          >
             {index + 1}
           </Link>
         ))}

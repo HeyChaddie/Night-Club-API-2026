@@ -28,7 +28,7 @@ export function Menuoverlay({ open, onClose }) {
         <div className="flex justify-end">
           <button
             type="button"
-            className="rounded px-4 py-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
+            className="rounded px-4 py-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
             onClick={onClose}
           >
             <IoCloseOutline size={60} />
@@ -38,11 +38,7 @@ export function Menuoverlay({ open, onClose }) {
           <ul className="space-y-6 text-center text-3xl font-bold">
             {menuItems.map((item) => (
               <li key={item.href}>
-                <a
-                  className="hover:text-pink-500 focus-visible:text-pink-500 focus-visible:outline-none"
-                  href={item.href}
-                  onClick={onClose}
-                >
+                <a className="hover:text-accent focus-visible:text-accent focus-visible:outline-none" href={item.href} onClick={onClose}>
                   {item.label}
                 </a>
               </li>
@@ -54,10 +50,7 @@ export function Menuoverlay({ open, onClose }) {
         <header className="flex items-center justify-between">
           <img src="/assets/logo.png" alt="Logo" className="h-12 w-auto" />
         </header>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 right-1 z-0 flex -translate-x-1/2 flex-col gap-1.5"
-        >
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-6 right-1 z-0 flex -translate-x-1/2 flex-col gap-1.5">
           <span className="h-0.5 w-6 bg-white" />
           <span className="h-0.5 w-6 bg-white" />
           <span className="h-0.5 w-6 bg-white" />

@@ -63,14 +63,11 @@ const NightClubTrack = () => {
     setTrackDuration(audioRef.current.duration);
   };
 
-  // funktion til at kunne spole/flytte markøren på progress baren (kaldes 'seek' eller 'scrub')
   const seekTrack = (newTime) => {
     audioRef.current.currentTime = newTime;
     setTrackProgress(newTime);
   };
 
-  // if: hvis index er lig med 0 (den første sang), skal der skiftes til det sidste index i array'et.
-  // else: hvis index er større end 0, skal der trækkes 1 fra (skiftes til forrige sang).
   const toPrevTrack = () => {
     if (trackIndex === 0) {
       setTrackIndex(tracks.length - 1);
@@ -80,8 +77,6 @@ const NightClubTrack = () => {
     setIsPlaying(true);
   };
 
-  // if: hvis index er lig med det sidste index i array'et, så skal der skiftes til index 0 (den første sang)
-  // else: hvis index IKKE er lig med det sidste index i array'et, skal der lægges 1 til (én sang frem).
   const toNextTrack = () => {
     if (isShuffled) {
       const randomTrack = Math.floor(Math.random() * tracks.length);
@@ -97,9 +92,6 @@ const NightClubTrack = () => {
     setIsPlaying(true);
   };
 
-  // useEffect bruges for at synkronisere state med musikken/audio-elementet.
-  // State har ikke noget med musikken/audio at gøre, den styrer knappens tilstand/ændring fra play til pause.
-  // Derfor bruges useEffect til at synkronisere, så musikken starter/stopper, når state ændres/der klikkes på knappen.
   useEffect(() => {
     if (isPlaying) {
       audioRef.current.play();
@@ -116,8 +108,6 @@ const NightClubTrack = () => {
     }
   };
 
-  // Progress-baren virkede ikke før man afspillede en sang. Denne useEffect med readyState kan løse det problem.
-  // readyState er en indbygget audio-property, der fortæller, hvor meget browseren har indlæst.
   useEffect(() => {
     if (audioRef.current.readyState >= 1) {
       updateDuration();
@@ -136,9 +126,9 @@ const NightClubTrack = () => {
   };
 
   return (
-    <section className="flex flex-col justify-center items-center bg-black text-white py-20">
+    <section className="flex flex-col justify-center items-center bg-black text-white pt-20">
       <header className="flex flex-col justify-center items-center">
-        <h2 className="uppercase text-[32px] font-medium tracking-[7.5%]">Night Club Track</h2>
+        <h2 className="uppercase text-[32px] md:text-[38px] font-medium tracking-[7.5%]">Night Club Track</h2>
         <Image src="/assets/bottom_line2.png" alt="Pink bottom line" width={100} height={100} className="w-80" />
       </header>
 

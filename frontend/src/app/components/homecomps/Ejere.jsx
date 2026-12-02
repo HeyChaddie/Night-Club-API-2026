@@ -31,23 +31,23 @@ export default function Ejere({ testimonialData }) {
             className="mx-auto max-w-full"
           />
 
-          <h1 className="text-white text-2xl font-medium tracking-[7.5%] mt-4 uppercase">{currentOwner.name.split(" ")[0]}</h1>
+          <h1 className="text-2xl font-medium tracking-[7.5%] mt-4 uppercase">{currentOwner.name.split(" ")[0]}</h1>
 
-          <p className="mt-2 text-white text-[18px] font-medium m-4 max-w-200">{currentOwner.content}</p>
+          <p className="mt-2 md:text-lg font-medium m-4 max-w-200">{currentOwner.content}</p>
 
-          <div className="mt-6 flex flex-row justify-center gap-4 text-white">
-            <div className="border border-white p-2 hover:text-[#FF2A70] hover:border-[#FF2A70] transition-colors duration-300 cursor-pointer">
+          <div className="mt-6 flex flex-row justify-center gap-4">
+            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaFacebookF />
             </div>
-            <div className="border border-white p-2 hover:text-[#FF2A70] hover:border-[#FF2A70] transition-colors duration-300 cursor-pointer">
+            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaSnapchatGhost />
             </div>
-            <div className="border border-white p-2 hover:text-[#FF2A70] hover:border-[#FF2A70] transition-colors duration-300 cursor-pointer">
+            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaInstagram />
             </div>
           </div>
 
-          <div className="mt-10 flex justify-center gap-4 text-white" aria-label="Vælg ejer">
+          <div className="mt-10 flex justify-center gap-4" aria-label="Vælg ejer">
             {testimonialData.map((testimonial, index) => (
               <button
                 key={testimonial.name}
@@ -55,7 +55,7 @@ export default function Ejere({ testimonialData }) {
                 onClick={() => setSlide(index)}
                 aria-label={`Vis ${testimonial.name}`}
                 aria-current={slide === index ? "true" : undefined}
-                className={`h-5 w-5 cursor-pointer ${slide === index ? "bg-[#FF2A70]" : "bg-white"}`}
+                className={`h-5 w-5 cursor-pointer ${slide === index ? "bg-accent" : "bg-white"}`}
               />
             ))}
           </div>
