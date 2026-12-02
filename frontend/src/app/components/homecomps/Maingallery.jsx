@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import "animate.css";
 
 const Maingallery = () => {
   return (
@@ -30,7 +31,7 @@ const GalleryData = async () => {
     .map((picture) => (
       <div
         key={picture.id}
-        className="bg-cover bg-center h-100 sm:h-70 md:h-50 lg:h-60"
+        className="bg-cover bg-center h-100 sm:h-70 md:h-50 lg:h-60 animate__animated animate__fadeInLeft"
         style={{
           backgroundImage: `url("https://night-club-api-2026-dqsb.onrender.com${picture.asset.url}")`,
         }}
