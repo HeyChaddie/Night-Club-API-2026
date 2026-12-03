@@ -63,25 +63,29 @@ const Commentbox = ({ eventId }) => {
           <input
             {...register("commentname")}
             type="text"
-            placeholder="Your name here..."
-            className="border border-white p-4 text-white w-full"
+            placeholder="Your Name"
+            className="border border-white px-6 py-7 text-white w-full placeholder:text-white"
           />
           <input
             {...register("commentmail")}
             type="email"
-            placeholder="yourmailhere@mail.com"
-            className="border border-white p-4 text-white w-full"
+            placeholder="Your Email"
+            className="border border-white px-6 py-7 text-white w-full placeholder:text-white"
           />
         </div>
 
-        <textarea {...register("comment")} placeholder="Comment" className="border border-white p-4 h-60 text-white" />
+        <textarea
+          {...register("comment")}
+          placeholder="Your Comment"
+          className="border border-white px-6 py-7 h-60 text-white placeholder:text-white"
+        />
         {errors.commentname && <p className="text-pink-700 text-sm">{errors.commentname.message}</p>}
         {errors.commentmail && <p className="text-pink-700 text-sm">{errors.commentmail.message}</p>}
         {errors.comment && <p className="text-pink-700 text-sm">{errors.comment.message}</p>}
 
         <button
           type="submit"
-          className="cursor-pointer self-end w-45 lg:w-40 lg:p-3 p-5 flex justify-center text-white text-[20px] lg:text-[16px] font-bold border-t-4 lg:border-t-2 border-b-4 lg:border-b-2 border-white"
+          className="cursor-pointer self-end px-15 py-3 flex justify-center text-white text-lg font-medium border-t-2 border-b-2 border-white tracking-[2%] hover:text-accent hover:border-accent transition-colors duration-300"
         >
           SUBMIT
         </button>
@@ -98,7 +102,7 @@ const Commentbox = ({ eventId }) => {
 
             <button
               onClick={() => setIsModalOpen(false)}
-              className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 active:text-[#FF2A70] mt-8"
+              className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 active:text-accent mt-8"
             >
               Close
             </button>
