@@ -3,7 +3,7 @@ import Eventscomments from "./Eventscomments";
 
 const Eventlistingdetail = ({ detailevent }) => {
   return (
-    <section className="bg-black flex flex-col justify-center items-center">
+    <section className="bg-black flex flex-col justify-center items-center pt-10 pb-20">
       <div className="max-w-[1400]">
         <div className="p-4">
           <Link href="/eventspage">
@@ -81,7 +81,7 @@ const Eventlistingdetail = ({ detailevent }) => {
         </div>
 
         <Link href="/bookingpage">
-          <h3 className="w-45 lg:w-40 lg:p-3 m-4 p-5 flex justify-center text-accent text-[20px] lg:text-[16px] font-bold border-t-4 lg:border-t-2 border-b-4 lg:border-b-2 border-white hover:text-accent hover:border-accent transition-colors duration-300">
+          <h3 className="w-45 lg:p-3 m-4 p-5 flex justify-center text-accent text-[20px] lg:text-[16px] font-medium border-t-2 border-b-2 border-white hover:text-accent hover:border-accent transition-colors duration-300">
             BOOK NOW
           </h3>
         </Link>

@@ -10,15 +10,18 @@ export default function Topheader() {
         <h1 className="text-2xl tracking-widest "> HAVE A GOOD TIME </h1>
         <img src="/assets/bottom_line2.png" alt="" />
         <div className="flex flex-row">
-          <a href="/eventspage" className="m-4 p-4 outline outline-white font-medium text-lg tracking-[2%]">
+          <a
+            href="/eventspage"
+            className="flex flex-row justify-center items-center m-4 p-2 lg:p-4 outline outline-white font-medium text-sm lg:text-lg tracking-[2%]"
+          >
             VIEW EVENTS
           </a>
           {/* Der er blevet sparret med AI i forhold til hvordan man laver hover effect, som man kan se virkede der ikke helt som forventet
            //Der er blevet lagt video ind på ChatGPT, og det er dette resultat den er kommet med */}
           <a
             href="/bookingpage"
-            className="relative overflow-hidden
-   m-4 p-4 font-medium text-lg tracking-[2%]
+            className="flex flex-row justify-center items-center relative overflow-hidden
+   m-4 p-2 lg:p-4 font-medium text-sm lg:text-lg tracking-[2%]
   bg-gradient-to-r from-[#F72A78] to-[#B822B5]
   border-t-2 border-r-2 border-[#f5b5e4]
   shadow-[0_0_25px_rgba(231,20,160,0.35)]

@@ -39,20 +39,32 @@ export default function Bookatableform() {
   return (
     <section className="mx-auto flex w-full items-center justify-center bg-black px-2 py-4 text-white">
       <div className="mx-auto flex w-full max-w-4xl flex-col text-center p-4">
-        <h1 className="text-left text-2xl font-bold tracking-widest">BOOK A TABLE</h1>
+        <h1 className="text-left text-[32px] md:text-[38px] font-bold tracking-[7.5%]">BOOK A TABLE</h1>
         <form className="mt-4 grid w-full grid-cols-1 gap-6 text-left" onSubmit={handleSubmit}>
           <div className="flex w-full flex-col gap-4 md:flex-row md:gap-4">
             <label className="flex w-full">
-              <input className="w-full p-3 text-white outline-solid" placeholder="Your Name" type="text" name="name" required />
+              <input
+                className="w-full px-6 py-7 text-[16px] md:text-lg tracking-[2%] border border-solid border-white placeholder:text-white"
+                placeholder="Your Name"
+                type="text"
+                name="name"
+                required
+              />
             </label>
             <label className="flex w-full">
-              <input className="w-full p-3 text-white outline-solid" placeholder="Your Email" type="email" name="email" required />
+              <input
+                className="w-full px-6 py-7 text-[16px] md:text-lg tracking-[2%] border border-solid border-white placeholder:text-white"
+                placeholder="Your Email"
+                type="email"
+                name="email"
+                required
+              />
             </label>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
             <label className="block">
               <input
-                className="w-full p-3 text-white outline-solid"
+                className="w-full px-6 py-7 text-[16px] md:text-lg tracking-[2%] border border-solid border-white placeholder:text-white"
                 placeholder="Table Number"
                 type="number"
                 name="table"
@@ -62,25 +74,46 @@ export default function Bookatableform() {
               />
             </label>
             <label className="block">
-              <input className="w-full p-3 text-white outline-solid" placeholder="Number of Guests" type="number" name="guests" min="1" required />
+              <input
+                className="w-full px-6 py-7 text-[16px] md:text-lg tracking-[2%] border border-solid border-white placeholder:text-white"
+                placeholder="Number of Guests"
+                type="number"
+                name="guests"
+                min="1"
+                required
+              />
             </label>
           </div>
           <div className="flex w-full flex-col gap-4 md:flex-row md:gap-4">
             <label className="flex w-full flex-col gap-1">
-              <input className="w-full p-3 text-white outline-solid" placeholder="Choose Night" type="date" name="date" required />
+              <input
+                className="w-full px-6 py-7 text-[16px] md:text-lg tracking-[2%] border border-solid border-white scheme-dark"
+                type="date"
+                name="date"
+                required
+              />
             </label>
             <label className="flex w-full flex-col gap-1">
-              <input className="w-full p-3 text-white outline-solid" placeholder="Your Contact Number" type="tel" name="phone" required />
+              <input
+                className="w-full px-6 py-7 text-[16px] md:text-lg tracking-[2%] border border-solid border-white placeholder:text-white"
+                placeholder="Your Contact Number"
+                type="tel"
+                name="phone"
+                required
+              />
             </label>
           </div>
           <label className="flex w-full flex-col gap-1">
             <textarea
-              className="h-40 w-full resize-none p-3 text-left align-top text-white outline-solid"
+              className="h-40 w-full resize-none px-6 py-7 text-[16px] md:text-lg tracking-[2%] text-left align-top text-white border border-solid border-white placeholder:text-white"
               name="comment"
               placeholder="Your Comment"
             />
           </label>
-          <button type="submit" className="ml-auto w-40 cursor-pointer border-t-3 border-b-3 p-4 text-center text-lg font-bold text-white">
+          <button
+            type="submit"
+            className="ml-auto cursor-pointer border-t-2 border-b-2 px-15 py-3 text-center text-lg font-medium tracking-[2%] hover:text-accent hover:border-accent transition-colors duration-300"
+          >
             RESERVE
           </button>
         </form>

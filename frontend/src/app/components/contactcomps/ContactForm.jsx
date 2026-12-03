@@ -50,7 +50,7 @@ const ContactForm = () => {
 
   return (
     <section className="flex flex-col items-center bg-black py-20">
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col text-lg gap-6 w-full max-w-150">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col text-lg gap-6 w-full max-w-[80%] md:max-w-150">
         <input
           type="text"
           placeholder="Your Name"
@@ -90,7 +90,7 @@ const ContactForm = () => {
             <p>Your message has been sent successfully.</p>
             <button
               onClick={() => setIsModalOpen(false)}
-              className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 hover:text-accent hover:border-accent transition-colors duration-300 mt-8"
+              className="text-lg font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 hover:text-accent hover:border-accent transition-colors duration-300 mt-8"
             >
               Close
             </button>

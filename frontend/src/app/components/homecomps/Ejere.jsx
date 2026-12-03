@@ -35,13 +35,13 @@ export default function Ejere({ testimonialData }) {
           <h1 className="text-2xl font-medium tracking-[7.5%] mt-4 uppercase">{currentOwner.name.split(" ")[0]}</h1>
           <p className="mt-2 md:text-lg font-medium m-4 max-w-200">{currentOwner.content}</p>
           <div className="mt-6 flex flex-row justify-center gap-4">
-            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
+            <div className="border-2 border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaFacebookF />
             </div>
-            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
+            <div className="border-2 border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaSnapchatGhost />
             </div>
-            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
+            <div className="border-2 border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaInstagram />
             </div>
           </div>
