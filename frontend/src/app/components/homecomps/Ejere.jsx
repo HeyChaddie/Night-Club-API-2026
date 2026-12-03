@@ -1,76 +1,64 @@
 "use client";
 
 import { useState } from "react";
-import { FaFacebookSquare, FaInstagram, FaSnapchatGhost } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaSnapchatGhost } from "react-icons/fa";
 
-const owners = [
-  {
-    name: "ALEX",
-    description:
-      "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don’t look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn’t anything embarassing hidden in the middle of the text.",
-    image: "/assets/content-img/testimonial_3.jpg",
-  },
-  {
-    name: "MARY",
-    description:
-      "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don’t look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn’t anything embarassing hidden in the middle of the text.",
-    image: "/assets/content-img/testimonial_2.jpg",
-  },
-  {
-    name: "JOHN",
-    description:
-      "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don’t look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn’t anything embarassing hidden in the middle of the text.",
-    image: "/assets/content-img/testimonial_1.jpg",
-  },
-];
+// AI: Vejledning til at lave API-kald, samt rette props
 
-export default function Ejere() {
+export default function Ejere({ testimonialData }) {
   const [slide, setSlide] = useState(0);
-  const currentOwner = owners[slide];
+  const currentOwner = testimonialData[slide];
 
   function showPrevious() {
-    setSlide((current) => (current - 1 + owners.length) % owners.length);
+    setSlide((current) => (current - 1 + testimonialData.length) % testimonialData.length);
   }
 
   function showNext() {
-    setSlide((current) => (current + 1) % owners.length);
+    setSlide((current) => (current + 1) % testimonialData.length);
   }
 
   return (
     <>
       <section
         aria-label="ejere"
-        className="relative isolate flex flex-col items-center gap-4 bg-[url('/assets/bg/footerbg.jpg')] bg-cover bg-center bg-no-repeat"
+        className="relative isolate flex flex-col items-center gap-4 bg-[url('/assets/bg/footerbg.jpg')] bg-cover bg-center bg-no-repeat py-20"
       >
         <div aria-hidden="true" className="absolute inset-0 bg-black/75" />
-        <div className="relative z-10 mt-10 ml-10 mr-10 px-4 text-center text-lg">
-          <img src={currentOwner.image} alt={`Portræt af ${currentOwner.name}`} className="mx-auto max-w-full" />
-          <h1 className="text-white text-2xl mt-4">{currentOwner.name}</h1>
-          <p className="mt-2 text-white m-4">{currentOwner.description}</p>
-          <div className="mt-4 flex flex-row justify-center gap-4 text-white">
-            <div className="border border-white p-2">
-              <FaFacebookSquare />
+        <article className="relative z-10 ml-10 mr-10 px-4 text-center text-lg">
+          <img
+            src={`https://night-club-api-2026-dqsb.onrender.com${currentOwner.asset.url}`}
+            alt={currentOwner.asset.alt}
+            width={currentOwner.asset.width}
+            height={currentOwner.asset.height}
+            className="mx-auto max-w-full"
+          />
+          <h1 className="text-2xl font-medium tracking-[7.5%] mt-4 uppercase">{currentOwner.name.split(" ")[0]}</h1>
+          <p className="mt-2 md:text-lg font-medium m-4 max-w-200">{currentOwner.content}</p>
+          <div className="mt-6 flex flex-row justify-center gap-4">
+            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
+              <FaFacebookF />
             </div>
-            <div className="border border-white  p-2">
+            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaSnapchatGhost />
             </div>
-            <div className="border border-white  p-2">
+            <div className="border border-white p-2 hover:text-accent hover:border-accent transition-colors duration-300 cursor-pointer">
               <FaInstagram />
             </div>
           </div>
-          <div className="m-4 flex justify-center gap-4 text-white" aria-label="Vælg ejer">
-            {owners.map((owner, index) => (
+          {/* Der er blevet sparret med AI i forhold til hvordan jeg låner knapperne og sætter dem ind */}
+          <div className="mt-10 flex justify-center gap-4" aria-label="Vælg ejer">
+            {testimonialData.map((testimonial, index) => (
               <button
-                key={owner.name}
+                key={testimonial.name}
                 type="button"
                 onClick={() => setSlide(index)}
-                aria-label={`Vis ${owner.name}`}
+                aria-label={`Vis ${testimonial.name}`}
                 aria-current={slide === index ? "true" : undefined}
-                className={`h-5 w-5 cursor-pointer ${slide === index ? "bg-[#FF2A70]" : "bg-white"}`}
+                className={`h-5 w-5 cursor-pointer ${slide === index ? "bg-accent" : "bg-white"}`}
               />
             ))}
           </div>
-        </div>
+        </article>
       </section>
     </>
   );

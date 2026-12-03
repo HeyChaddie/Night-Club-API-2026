@@ -1,5 +1,7 @@
 import FeaturedEvents from "./FeaturedEvents";
 
+// AI: AI foreslog at samle API-kaldet separat i denne komponent, og returnere FeaturedEvents
+
 async function FeaturedEventsList() {
   const featuredEvents = await getFeaturedEvents();
 

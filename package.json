@@ -14,6 +14,7 @@
   "license": "MIT",
   "dependencies": {
     "json-server": "^0.17.4",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "sonner": "^2.0.8"
   }
 }

@@ -10,12 +10,13 @@ const FeaturedEvents = ({ filteredEvents }) => {
   const activeEvent = filteredEvents[activeFeaturedEvent];
 
   return (
-    <section className="bg-black/60 bg-[url(/assets/bg/slider_bg_overlay.png)] bg-blend-overlay bg-cover text-white py-10 px-8">
-      <h2 className="block md:hidden font-medium text-2xl text-center uppercase tracking-widest">Events of the Month</h2>
-      <h2 className="hidden md:block font-medium text-2xl text-center uppercase tracking-widest">Featured Events</h2>
-      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto pb-4" />
+    <section className="bg-black/60 bg-[url(/assets/bg/slider_bg_overlay.png)] bg-blend-overlay bg-cover px-8 py-20">
+      <h2 className="block md:hidden font-medium text-[32px] text-center uppercase tracking-[7.5%]">Events of the Month</h2>
+      <h2 className="hidden md:block font-medium text-[38px] text-center uppercase tracking-[7.5%]">Featured Events</h2>
+      <Image src="/assets/bottom_line2.png" alt="Decorative bottom line" width={300} height={100} className="mx-auto pb-5" />
 
       <article className="flex flex-col justify-center items-center mt-4">
+        {/* AI: Vejledning af responsivt layout - ét event på mobil og to på desktop */}
         <div className="w-full md:hidden">
           <FeaturedEventCard event={activeEvent} />
         </div>

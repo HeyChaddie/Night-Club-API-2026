@@ -8,7 +8,7 @@ const Eventscomments = ({ eventId }) => {
         <h2 className="font-bold text-[26px] mb-5">COMMENTS</h2>
         <Commentdata eventId={eventId} />
         <h2 className="font-bold text-[26px] mb-5">LEAVE A COMMENT</h2>
-        <Commentbox />
+        <Commentbox eventId={eventId} />
       </Suspense>
     </div>
   );
@@ -24,13 +24,16 @@ const Commentdata = async ({ eventId }) => {
   const data = await response.json();
 
   console.log("API RESPONSE:", data);
+  {
+    /* Ai har hjulpet med at kommentarerne skal filtreres efter hvilket event man vælger, så de rigtige kommentarer dukker op */
+  }
   return data
     .filter((comment) => Number(comment.eventId) === Number(eventId))
     .map((eventcomments) => (
       <div key={eventcomments.id} className="flex flex-col gap-4 mb-[50px]">
         <p className="text-[16px] font-semibold">
           {eventcomments.name} -{" "}
-          <span className="text-[#FF2A70]">
+          <span className="text-accent">
             Posted{" "}
             {new Date(eventcomments.date).toLocaleDateString("en-US", {
               month: "short",

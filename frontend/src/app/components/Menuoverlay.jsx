@@ -2,8 +2,8 @@ import { IoCloseOutline } from "react-icons/io5";
 
 const menuItems = [
   { label: "HOME", href: "/" },
-  { label: "EVENTS", href: "/eventsdetail" },
-  { label: "BOOK TABLE", href: "/eventspage" },
+  { label: "EVENTS", href: "/eventspage" },
+  { label: "BOOK TABLE", href: "/bookingpage" },
   { label: "CONTACT US", href: "/contactpage" },
 ];
 
@@ -13,6 +13,7 @@ export function Menuoverlay({ open, onClose }) {
   }
 
   return (
+    /* Der er blevet sparret med AI i forhold til hvordan man laver overlay, som senere også er blevet brugt i footer commponenten og ejere komponenten */
     <div
       id="mobile-menu"
       className="fixed inset-0 z-50 flex flex-col bg-[url('/assets/bg/header_bg_2.jpg')] bg-cover bg-center bg-no-repeat  p-6 text-white"
@@ -28,7 +29,7 @@ export function Menuoverlay({ open, onClose }) {
         <div className="flex justify-end">
           <button
             type="button"
-            className="rounded px-4 py-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
+            className="rounded px-4 py-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
             onClick={onClose}
           >
             <IoCloseOutline size={60} />
@@ -38,7 +39,7 @@ export function Menuoverlay({ open, onClose }) {
           <ul className="space-y-6 text-center text-3xl font-bold">
             {menuItems.map((item) => (
               <li key={item.href}>
-                <a className="hover:text-pink-500 focus-visible:text-pink-500 focus-visible:outline-none" href={item.href} onClick={onClose}>
+                <a className="hover:text-accent focus-visible:text-accent focus-visible:outline-none" href={item.href} onClick={onClose}>
                   {item.label}
                 </a>
               </li>

@@ -12,6 +12,7 @@ const ContactFormSchema = z.object({
 });
 
 const ContactForm = () => {
+  // AI: Vejledning til brug af state til at styre visning af modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitError, setSubmitError] = useState(false);
 
@@ -24,6 +25,7 @@ const ContactForm = () => {
     resolver: zodResolver(ContactFormSchema),
   });
 
+  // AI: Vejledning til POST-request, samt hjælp til opsætning af new Date()
   const onSubmit = async (data) => {
     console.log(data);
     let messageData = { ...data, date: new Date().toISOString() };
@@ -41,13 +43,14 @@ const ContactForm = () => {
       setSubmitError(true);
       return;
     }
+    // AI: Vejledning til at vise modal efter afsendelse af besked og nulstille formularen
     setIsModalOpen(true);
     reset();
   };
 
   return (
     <section className="flex flex-col items-center bg-black py-20">
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col text-white text-[18px] gap-6 w-full max-w-150">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col text-lg gap-6 w-full max-w-150">
         <input
           type="text"
           placeholder="Your Name"
@@ -71,11 +74,15 @@ const ContactForm = () => {
           className="border border-solid border-white placeholder:text-white px-6 py-7 min-h-80"
         ></textarea>
         {errors.content && <p className="text-red-500">{errors.content.message}</p>}
-        <button type="submit" className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-15 py-3 active:text-[#FF2A70]">
+        <button
+          type="submit"
+          className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-15 py-3 hover:text-accent hover:border-accent transition-colors duration-300"
+        >
           SEND
         </button>
         {submitError && <p className="text-red-500 mt-4">Failed to send message. Please try again later.</p>}
       </form>
+      {/* AI: Hjælp til opsætning af modal med conditional rendering */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
           <div className="flex flex-col bg-black border border-solid border-white text-white p-6">
@@ -83,7 +90,7 @@ const ContactForm = () => {
             <p>Your message has been sent successfully.</p>
             <button
               onClick={() => setIsModalOpen(false)}
-              className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 active:text-[#FF2A70] mt-8"
+              className="font-medium border-t-2 border-b-2 cursor-pointer self-end px-8 py-3 hover:text-accent hover:border-accent transition-colors duration-300 mt-8"
             >
               Close
             </button>

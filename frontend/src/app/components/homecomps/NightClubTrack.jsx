@@ -6,7 +6,6 @@ import TrackProgress from "./TrackProgress";
 import AudioControls from "./AudioControls";
 import TracksGallery from "./TracksGallery";
 
-// array til sange
 const tracks = [
   {
     id: "1",
@@ -47,6 +46,8 @@ const tracks = [
 ];
 
 const NightClubTrack = () => {
+  // AI: Vejledning til logisk rækkefølge på opbygning af sektionen, samt forklaring af useRef
+
   const [trackIndex, setTrackIndex] = useState(0);
   const [trackProgress, setTrackProgress] = useState(0);
   const [trackDuration, setTrackDuration] = useState(0);
@@ -56,6 +57,7 @@ const NightClubTrack = () => {
   const [isShuffled, setIsShuffled] = useState(false);
   const audioRef = useRef(null);
 
+  // AI: Vejledning til implementering af progress bar, herunder aflæsning af afspilningstid, varighed og seek-funktionalitet
   const updateProgressBar = () => {
     setTrackProgress(audioRef.current.currentTime);
   };
@@ -64,14 +66,12 @@ const NightClubTrack = () => {
     setTrackDuration(audioRef.current.duration);
   };
 
-  // funktion til at kunne spole/flytte markøren på progress baren (kaldes 'seek' eller 'scrub')
   const seekTrack = (newTime) => {
     audioRef.current.currentTime = newTime;
     setTrackProgress(newTime);
   };
 
-  // if: hvis index er lig med 0 (den første sang), skal der skiftes til det sidste index i array'et.
-  // else: hvis index er større end 0, skal der trækkes 1 fra (skiftes til forrige sang).
+  // AI: Vejledning til forenkling af funktionerne toPrevTrack og toNextTrack
   const toPrevTrack = () => {
     if (trackIndex === 0) {
       setTrackIndex(tracks.length - 1);
@@ -81,8 +81,6 @@ const NightClubTrack = () => {
     setIsPlaying(true);
   };
 
-  // if: hvis index er lig med det sidste index i array'et, så skal der skiftes til index 0 (den første sang)
-  // else: hvis index IKKE er lig med det sidste index i array'et, skal der lægges 1 til (én sang frem).
   const toNextTrack = () => {
     if (isShuffled) {
       const randomTrack = Math.floor(Math.random() * tracks.length);
@@ -98,9 +96,7 @@ const NightClubTrack = () => {
     setIsPlaying(true);
   };
 
-  // useEffect bruges for at synkronisere state med musikken/audio-elementet.
-  // State har ikke noget med musikken/audio at gøre, den styrer knappens tilstand/ændring fra play til pause.
-  // Derfor bruges useEffect til at synkronisere, så musikken starter/stopper, når state ændres/der klikkes på knappen.
+  // AI: Vejledning og forklaring af useEffect
   useEffect(() => {
     if (isPlaying) {
       audioRef.current.play();
@@ -117,8 +113,7 @@ const NightClubTrack = () => {
     }
   };
 
-  // Progress-baren virkede ikke før man afspillede en sang. Denne useEffect med readyState kan løse det problem.
-  // readyState er en indbygget audio-property, der fortæller, hvor meget browseren har indlæst.
+  // AI: Hjælp til fejlrettelse af progress bar, herunder forslag til at bruge readyState
   useEffect(() => {
     if (audioRef.current.readyState >= 1) {
       updateDuration();
@@ -128,6 +123,13 @@ const NightClubTrack = () => {
   const changeVolume = (newVolume) => {
     audioRef.current.volume = newVolume;
     setVolume(newVolume);
+  };
+
+  // AI: Vejledning til play-funktionalitet i TracksGallery, herunder brug af id og findIndex()
+  const playSelectedTrack = (id) => {
+    const selectedTrack = tracks.findIndex((track) => track.id === id);
+    setTrackIndex(selectedTrack);
+    setIsPlaying(true);
   };
 
   return (
@@ -145,7 +147,7 @@ const NightClubTrack = () => {
             height={100}
             className="hidden md:block w-full h-auto md:self-end"
           />
-
+              
           <div className="min-w-0 md:pl-8">
             <TrackProgress
               title={tracks[trackIndex].title}
@@ -189,6 +191,3 @@ const NightClubTrack = () => {
 };
 
 export default NightClubTrack;
-
-// icon: music_loader.gif (noget suspense/fallback når der skiftes mellem sange?), Play_btn.svg, Play.svg
-// loader: madbars.gif

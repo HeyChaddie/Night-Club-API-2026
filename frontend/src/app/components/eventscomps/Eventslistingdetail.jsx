@@ -8,7 +8,7 @@ const Eventlistingdetail = ({ detailevent }) => {
         <div className="p-4">
           <Link href="/eventspage">
             <h3 className="text-white text-[18px] lg:text-[18px] font-semibold">
-              BACK TO <span className="text-[#FF2A70]">EVENTS</span>
+              BACK TO <span className="text-accent">EVENTS</span>
             </h3>
           </Link>
         </div>
@@ -33,11 +33,11 @@ const Eventlistingdetail = ({ detailevent }) => {
                 minute: "2-digit",
               })}
               {" | "}
-              <span className="text-[#FF2A70]">{detailevent.location}</span>
+              <span className="text-accent">{detailevent.location}</span>
             </p>
             <p className="text-white text-[18px] lg:text-[20px] font-semibold">
               Doors open at{" "}
-              <span className="text-[#FF2A70]">
+              <span className="text-accent">
                 {new Date(detailevent.doorsOpen).toLocaleTimeString("en-GB", {
                   hour: "2-digit",
                   minute: "2-digit",
@@ -48,7 +48,7 @@ const Eventlistingdetail = ({ detailevent }) => {
               <h3 className="text-white font-semibold text-[18px]">Program</h3>
               {detailevent.schedule.map((programList, index) => (
                 <p key={index} className="text-white text-[16px] font-medium mt-2">
-                  <span className="text-[#FF2A70]">{programList.time}</span>
+                  <span className="text-accent">{programList.time}</span>
                   {" - "}
                   {programList.label}
                 </p>
@@ -58,7 +58,7 @@ const Eventlistingdetail = ({ detailevent }) => {
               <h3 className="text-white font-semibold text-[18px]">Lineup:</h3>
               {detailevent.lineup.map((lineupList, index) => (
                 <p key={index} className="text-white text-[16px] font-medium mt-2">
-                  <span className="text-[#FF2A70]">{lineupList}</span>
+                  <span className="text-accent">{lineupList}</span>
                 </p>
               ))}
             </div>
@@ -68,20 +68,20 @@ const Eventlistingdetail = ({ detailevent }) => {
         <div className="p-4 flex flex-col gap-4">
           <p className="text-white text-[16px] font-medium">{detailevent.content}</p>
           <p className="text-white text-[16px] font-medium">
-            <span className="text-[#FF2A70]">Genre:</span> {detailevent.category}
+            <span className="text-accent">Genre:</span> {detailevent.category}
           </p>
           <p className="text-white text-[16px] font-medium">
             {" "}
-            <span className="text-[#FF2A70]">Price:</span> {detailevent.price}
+            <span className="text-accent">Price:</span> {detailevent.price}
           </p>
           <p className="text-white text-[16px] font-medium">
             {" "}
-            <span className="text-[#FF2A70]">For the age of:</span> {detailevent.ageLimit}
+            <span className="text-accent">For the age of:</span> {detailevent.ageLimit}
           </p>
         </div>
 
         <Link href="/bookingpage">
-          <h3 className="w-45 lg:w-40 lg:p-3 m-4 p-5 flex justify-center text-[#FF2A70] text-[20px] lg:text-[16px] font-bold border-t-4 lg:border-t-2 border-b-4 lg:border-b-2 border-white">
+          <h3 className="w-45 lg:w-40 lg:p-3 m-4 p-5 flex justify-center text-accent text-[20px] lg:text-[16px] font-bold border-t-4 lg:border-t-2 border-b-4 lg:border-b-2 border-white hover:text-accent hover:border-accent transition-colors duration-300">
             BOOK NOW
           </h3>
         </Link>
